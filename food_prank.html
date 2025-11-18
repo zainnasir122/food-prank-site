@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You Owe Me Food!</title>
+<style>
+    body {
+        background: linear-gradient(to right, #ffecd2, #fcb69f);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        flex-direction: column;
+        text-align: center;
+        margin: 0;
+    }
+
+    h1 {
+        font-size: 3em;
+        color: #d35400;
+        animation: bounce 1s infinite alternate;
+    }
+
+    @keyframes bounce {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(-20px); }
+    }
+
+    .buttons {
+        margin-top: 40px;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 1.2em;
+        margin: 10px;
+        cursor: pointer;
+        border: none;
+        border-radius: 10px;
+        background-color: #e67e22;
+        color: white;
+        transition: all 0.3s ease;
+    }
+
+    button:hover {
+        background-color: #d35400;
+    }
+</style>
+</head>
+<body>
+
+<h1>🍕 You owe me lots of food! 🍔</h1>
+<p>Do you accept it? 😎</p>
+
+<div class="buttons">
+    <button id="yesBtn">YES</button>
+    <button id="noBtn">NO</button>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+
+    // Move NO button when mouse hovers
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.floor(Math.random() * (window.innerWidth - noBtn.offsetWidth));
+        const y = Math.floor(Math.random() * (window.innerHeight - noBtn.offsetHeight));
+        noBtn.style.position = "absolute";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+
+    // YES button click
+    yesBtn.addEventListener("click", () => {
+        alert("Yay! You admitted it 😆. Now bring me food!");
+    });
+</script>
+
+</body>
+</html>
